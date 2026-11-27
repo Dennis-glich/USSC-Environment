@@ -1,10 +1,10 @@
-# Dokumentasi Project Pemantauan Banjir USSC UNESA
+﻿# Dokumentasi Project Pemantauan Banjir USSC UNESA
 
 > Dokumentasi utama modul pemantauan banjir dan lingkungan pada **Smart Sustainability Campus (USSC) Universitas Negeri Surabaya**.
 
 Dokumen ini menjelaskan tujuan project, arsitektur sistem, alur data, struktur kode, cara menjalankan aplikasi, API yang tersedia, serta contoh kode agar developer baru dapat memahami dan mengembangkan sistem dengan lebih cepat.
 
-Untuk penjelasan sampai tingkat fungsi dan blok kode, lihat [Dokumentasi Detail Source Code Project Banjir](./flood/README.md).
+Untuk penjelasan sampai tingkat fungsi dan blok kode, lihat [Dokumentasi Detail Source Code Project Banjir](./docs/flood/README.md).
 
 ---
 
@@ -95,35 +95,35 @@ Sistem ini dibuat untuk:
 ## 5. Arsitektur Sistem
 
 ```text
-┌──────────────────────┐
-│ ESP32 + Sensor       │
-│ - Ultrasonik         │
-│ - Suhu               │
-│ - pH                 │
-│ - Kelembaban tanah   │
-│ - Rain gauge         │
-└──────────┬───────────┘
-           │ MQTT TLS
-           ▼
-┌──────────────────────┐
-│ EMQX MQTT Broker     │
-└──────────┬───────────┘
-           │ Subscribe topic lokasi
-           ▼
-┌─────────────────────────────┐
-│ Flask Backend                │
-│ backend/kirimesp/ambildata.py│
-│                             │
-│ Cache + normalisasi data    │
-│ Simpan ke MariaDB           │
-│ REST API + SSE              │
-└──────────┬──────────┬───────┘
-           │          │
-           ▼          ▼
-┌────────────────┐  ┌────────────────────┐
-│ MariaDB        │  │ Next.js Dashboard  │
-│ flood_data     │  │ Grafik dan status  │
-└────────────────┘  └────────────────────┘
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ ESP32 + Sensor       â”‚
+â”‚ - Ultrasonik         â”‚
+â”‚ - Suhu               â”‚
+â”‚ - pH                 â”‚
+â”‚ - Kelembaban tanah   â”‚
+â”‚ - Rain gauge         â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚ MQTT TLS
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ EMQX MQTT Broker     â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚ Subscribe topic lokasi
+           â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ Flask Backend                â”‚
+â”‚ backend/kirimesp/ambildata.pyâ”‚
+â”‚                             â”‚
+â”‚ Cache + normalisasi data    â”‚
+â”‚ Simpan ke MariaDB           â”‚
+â”‚ REST API + SSE              â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”˜
+           â”‚          â”‚
+           â–¼          â–¼
+â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
+â”‚ MariaDB        â”‚  â”‚ Next.js Dashboard  â”‚
+â”‚ flood_data     â”‚  â”‚ Grafik dan status  â”‚
+â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
 ```
 
 ### Komponen penting
@@ -174,12 +174,12 @@ GET /api/flood/latest?location=ketintang
 | Parameter | Contoh field | Satuan | Keterangan |
 |---|---|---:|---|
 | Jarak/level air | `jarak` | cm | Jarak sensor ultrasonik ke permukaan air. |
-| Suhu udara | `suhu_udara` | °C | Suhu udara di sekitar stasiun. |
-| Suhu air | `suhu_air` | °C | Suhu air atau genangan. |
+| Suhu udara | `suhu_udara` | Â°C | Suhu udara di sekitar stasiun. |
+| Suhu air | `suhu_air` | Â°C | Suhu air atau genangan. |
 | Kelembaban tanah | `soil` | % | Kadar kelembaban tanah. |
 | Curah hujan | `rain` | mm/jam | Intensitas hujan. |
 | pH air | `ph` | pH | Tingkat keasaman air. |
-| Suhu panel | `temp_panel` | °C | Suhu di dalam panel perangkat. |
+| Suhu panel | `temp_panel` | Â°C | Suhu di dalam panel perangkat. |
 | Kelembaban panel | `hum_panel` | % | Kelembaban di dalam panel perangkat. |
 | Status | `status` | - | Status eksplisit dari perangkat, jika tersedia. |
 
@@ -216,30 +216,30 @@ def determine_status(water_distance):
 
 ```text
 USSC/
-├── backend/
-│   ├── api/
-│   │   ├── flood.py              # API banjir utama
-│   │   ├── flood_public.py       # API publik banjir
-│   │   └── flood_research.py     # API penelitian banjir
-│   ├── database/
-│   │   ├── db.py                 # Koneksi database
-│   │   └── schema.sql            # Skema database
-│   ├── kirimesp/
-│   │   └── ambildata.py          # Subscriber MQTT banjir
-│   ├── app.py                    # Entrypoint Flask
-│   ├── config.py                 # Konfigurasi environment
-│   └── requirements.txt          # Dependensi Python
-├── frontend/
-│   └── app/
-│       ├── lingkungan/page.tsx   # Halaman monitoring banjir
-│       └── components/flood/     # Komponen visualisasi banjir
-├── docs/
-│   ├── README.md                 # Indeks dokumentasi developer
-│   ├── flood/                    # Dokumentasi detail source code
-│   └── DOKUMENTASI-PROJECT-BANJIR.md
-├── .env.example                  # Template konfigurasi
-├── API.md                       # Referensi API project
-└── flood.md                     # Dokumentasi teknis modul banjir
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ api/
+â”‚   â”‚   â”œâ”€â”€ flood.py              # API banjir utama
+â”‚   â”‚   â”œâ”€â”€ flood_public.py       # API publik banjir
+â”‚   â”‚   â””â”€â”€ flood_research.py     # API penelitian banjir
+â”‚   â”œâ”€â”€ database/
+â”‚   â”‚   â”œâ”€â”€ db.py                 # Koneksi database
+â”‚   â”‚   â””â”€â”€ schema.sql            # Skema database
+â”‚   â”œâ”€â”€ kirimesp/
+â”‚   â”‚   â””â”€â”€ ambildata.py          # Subscriber MQTT banjir
+â”‚   â”œâ”€â”€ app.py                    # Entrypoint Flask
+â”‚   â”œâ”€â”€ config.py                 # Konfigurasi environment
+â”‚   â””â”€â”€ requirements.txt          # Dependensi Python
+â”œâ”€â”€ frontend/
+â”‚   â””â”€â”€ app/
+â”‚       â”œâ”€â”€ lingkungan/page.tsx   # Halaman monitoring banjir
+â”‚       â””â”€â”€ components/flood/     # Komponen visualisasi banjir
+â”œâ”€â”€ docs/
+â”‚   â”œâ”€â”€ README.md                 # Indeks dokumentasi developer
+â”‚   â”œâ”€â”€ flood/                    # Dokumentasi detail source code
+â”‚   â””â”€â”€ DOKUMENTASI-PROJECT-BANJIR.md
+â”œâ”€â”€ .env.example                  # Template konfigurasi
+â”œâ”€â”€ API.md                       # Referensi API project
+â””â”€â”€ flood.md                     # Dokumentasi teknis modul banjir
 ```
 
 ---
@@ -663,7 +663,7 @@ MQTT_TOPIC_FLOOD_KT=unesa/flows/ketintang
 Gunakan dokumen berikut untuk informasi yang lebih spesifik:
 
 - [Indeks dokumentasi developer](./README.md)
-- [Dokumentasi detail source code](./flood/README.md)
+- [Dokumentasi detail source code](./docs/flood/README.md)
 - [Dokumentasi teknis modul banjir](../flood.md)
 - [Referensi API project](../API.md)
 - [Arsitektur sistem](./01-arsitektur.md)
@@ -674,3 +674,4 @@ Gunakan dokumen berikut untuk informasi yang lebih spesifik:
 - [Operasional dan troubleshooting](./06-operasional.md)
 
 Dokumen ini adalah titik awal yang disarankan untuk developer baru. Setelah memahami gambaran umum, lanjutkan ke dokumentasi detail source code untuk mempelajari implementasi setiap file.
+
