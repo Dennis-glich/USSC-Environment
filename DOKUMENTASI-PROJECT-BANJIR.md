@@ -88,42 +88,35 @@ Sistem ini dibuat untuk:
 | Frontend | Next.js, React, TypeScript |
 | Grafik | Chart.js atau komponen grafik frontend |
 | Real-time browser | Server-Sent Events (SSE) |
-| Data cuaca | Open-Meteo |
-
----
-
-## 5. Arsitektur Sistem
-
 ```text
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚ ESP32 + Sensor       â”‚
-â”‚ - Ultrasonik         â”‚
-â”‚ - Suhu               â”‚
-â”‚ - pH                 â”‚
-â”‚ - Kelembaban tanah   â”‚
-â”‚ - Rain gauge         â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-           â”‚ MQTT TLS
-           â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚ EMQX MQTT Broker     â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
-           â”‚ Subscribe topic lokasi
-           â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚ Flask Backend                â”‚
-â”‚ backend/kirimesp/ambildata.pyâ”‚
-â”‚                             â”‚
-â”‚ Cache + normalisasi data    â”‚
-â”‚ Simpan ke MariaDB           â”‚
-â”‚ REST API + SSE              â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”¬â”€â”€â”€â”€â”€â”€â”€â”˜
-           â”‚          â”‚
-           â–¼          â–¼
-â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”  â”Œâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”
-â”‚ MariaDB        â”‚  â”‚ Next.js Dashboard  â”‚
-â”‚ flood_data     â”‚  â”‚ Grafik dan status  â”‚
-â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜  â””â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”˜
++----------------------+
+| ESP32 + Sensor       |
+| - Ultrasonik         |
+| - Suhu               |
+| - pH                 |
+| - Kelembaban tanah   |
+| - Rain gauge         |
++----------+-----------+
+           | MQTT TLS
+           v
++----------------------+
+| EMQX MQTT Broker     |
++----------+-----------+
+           | Subscribe topic lokasi
+           v
++------------------------------+
+| Flask Backend                |
+| backend/kirimesp/ambildata.py|
+| Cache + normalisasi data     |
+| Simpan ke MariaDB            |
+| REST API + SSE               |
++----------+----------+--------+
+           |          |
+           v          v
++----------------+  +--------------------+
+| MariaDB        |  | Next.js Dashboard  |
+| flood_data     |  | Grafik dan status  |
++----------------+  +--------------------+
 ```
 
 ### Komponen penting
