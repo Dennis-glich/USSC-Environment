@@ -167,12 +167,12 @@ GET /api/flood/latest?location=ketintang
 | Parameter | Contoh field | Satuan | Keterangan |
 |---|---|---:|---|
 | Jarak/level air | `jarak` | cm | Jarak sensor ultrasonik ke permukaan air. |
-| Suhu udara | `suhu_udara` | Â°C | Suhu udara di sekitar stasiun. |
-| Suhu air | `suhu_air` | Â°C | Suhu air atau genangan. |
+| Suhu udara | `suhu_udara` | °C | Suhu udara di sekitar stasiun. |
+| Suhu air | `suhu_air` | °C | Suhu air atau genangan. |
 | Kelembaban tanah | `soil` | % | Kadar kelembaban tanah. |
 | Curah hujan | `rain` | mm/jam | Intensitas hujan. |
 | pH air | `ph` | pH | Tingkat keasaman air. |
-| Suhu panel | `temp_panel` | Â°C | Suhu di dalam panel perangkat. |
+| Suhu panel | `temp_panel` | °C | Suhu di dalam panel perangkat. |
 | Kelembaban panel | `hum_panel` | % | Kelembaban di dalam panel perangkat. |
 | Status | `status` | - | Status eksplisit dari perangkat, jika tersedia. |
 
@@ -204,30 +204,30 @@ def determine_status(water_distance):
 > Apabila ambang batas diubah, perbarui secara konsisten pada subscriber backend, frontend, dokumentasi, dan test.
 
 ---
-
-## 10. Struktur Project
-
-```text
-USSC/
-â”œâ”€â”€ backend/
-â”‚   â”œâ”€â”€ api/
-â”‚   â”‚   â”œâ”€â”€ flood.py              # API banjir utama
-â”‚   â”‚   â”œâ”€â”€ flood_public.py       # API publik banjir
-â”‚   â”‚   â””â”€â”€ flood_research.py     # API penelitian banjir
-â”‚   â”œâ”€â”€ database/
-â”‚   â”‚   â”œâ”€â”€ db.py                 # Koneksi database
-â”‚   â”‚   â””â”€â”€ schema.sql            # Skema database
-â”‚   â”œâ”€â”€ kirimesp/
-â”‚   â”‚   â””â”€â”€ ambildata.py          # Subscriber MQTT banjir
-â”‚   â”œâ”€â”€ app.py                    # Entrypoint Flask
-â”‚   â”œâ”€â”€ config.py                 # Konfigurasi environment
-â”‚   â””â”€â”€ requirements.txt          # Dependensi Python
-â”œâ”€â”€ frontend/
-â”‚   â””â”€â”€ app/
-â”‚       â”œâ”€â”€ lingkungan/page.tsx   # Halaman monitoring banjir
-â”‚       â””â”€â”€ components/flood/     # Komponen visualisasi banjir
-â”œâ”€â”€ docs/
-â”‚   â”œâ”€â”€ README.md                 # Indeks dokumentasi developer
++-- backend/
+|   +-- api/
+|   |   +-- flood.py              # API banjir utama
+|   |   +-- flood_public.py       # API publik banjir
+|   |   +-- flood_research.py     # API penelitian banjir
+|   +-- database/
+|   |   +-- db.py                 # Koneksi database
+|   |   +-- schema.sql            # Skema database
+|   +-- kirimesp/
+|   |   +-- ambildata.py          # Subscriber MQTT banjir
+|   +-- app.py                    # Entrypoint Flask
+|   +-- config.py                 # Konfigurasi environment
+|   +-- requirements.txt          # Dependensi Python
++-- frontend/
+|   +-- app/
+|       +-- lingkungan/page.tsx   # Halaman monitoring banjir
+|       +-- components/flood/     # Komponen visualisasi banjir
++-- docs/
+|   +-- README.md                 # Indeks dokumentasi developer
+|   +-- flood/                    # Dokumentasi detail source code
+|   +-- DOKUMENTASI-PROJECT-BANJIR.md
++-- .env.example                  # Template konfigurasi
++-- API.md                        # Referensi API project
++-- flood.md                     # Dokumentasi teknis modul banjir
 â”‚   â”œâ”€â”€ flood/                    # Dokumentasi detail source code
 â”‚   â””â”€â”€ DOKUMENTASI-PROJECT-BANJIR.md
 â”œâ”€â”€ .env.example                  # Template konfigurasi
@@ -282,9 +282,6 @@ python app.py
 
 Backend Flask secara default tersedia pada:
 
-```text
-http://localhost:5000
-```
 
 ### Menjalankan frontend
 
